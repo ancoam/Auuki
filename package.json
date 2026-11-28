@@ -8,11 +8,14 @@
         "test": "jest",
         "start": "parcel",
         "starttls": "parcel --cert ./dev_cert/cert.pem --key ./dev_cert/key.pem",
-        "build": "parcel build"
+        "build": "parcel build",
+        "android:sync": "parcel build --no-cache && cap sync android",
+        "android:open": "cap open android"
     },
     "devDependencies": {
         "@babel/core": "^7.29.7",
         "@babel/plugin-transform-modules-commonjs": "^7.29.7",
+        "@capacitor/cli": "^8.6.3",
         "@parcel/packager-raw-url": "^2.16.4",
         "@parcel/transformer-webmanifest": "^2.16.4",
         "babel-jest": "^30.5.2",
@@ -28,5 +31,10 @@
         "lmdb": false,
         "msgpackr-extract": false,
         "unrs-resolver": false
+    },
+    "dependencies": {
+        "@capacitor-community/bluetooth-le": "^8.4.0",
+        "@capacitor/android": "^8.6.3",
+        "@capacitor/core": "^8.6.3"
     }
 }

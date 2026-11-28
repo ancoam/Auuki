@@ -1,0 +1,8 @@
+{
+  "appId": "com.auuki.local",
+  "appName": "Auuki",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

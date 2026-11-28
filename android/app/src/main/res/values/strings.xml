@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Auuki</string>
+    <string name="title_activity_main">Auuki</string>
+    <string name="package_name">com.auuki.local</string>
+    <string name="custom_url_scheme">com.auuki.local</string>
+</resources>
