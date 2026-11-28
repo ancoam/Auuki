@@ -1,3 +1,4 @@
+import './ble/native-ble.js'; // must be first: installs navigator.bluetooth in the Android app
 import { xf } from './functions.js';
 import './db.js';
 import './views/views.js';
