@@ -178,6 +178,10 @@ function Service(args = {}) {
     // Void -> Bool
     async function start() {
         for(const key in spec) {
+            if(!exists(_characteristics[spec[key].uuid])) {
+                console.warn(`ble: service: ${_name}: characteristic ${key} ${spec[key].uuid} not found on device, skipping`);
+                continue;
+            }
             characteristics[key] = Characteristic({
                 characteristic: _characteristics[spec[key].uuid]
             });
@@ -186,7 +190,7 @@ function Service(args = {}) {
                 await characteristics[key].startNotificationsWithRetry(
                     compose2(
                         spec[key].notify?.callback ?? defaultCallback,
-                        spec[key].notify?.parser?.decode ?? defaultParser,
+                        spec[key].notify?.parser?.decode ?? defaultParser.decode,
                     ),
                 );
             }
