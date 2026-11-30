@@ -7,6 +7,7 @@ import './ble/obc/controls.js';
 import './watch.js';
 import './course.js';
 import './lock.js';
+import './keep-awake-native.js';
 
 function startServiceWorker() {
     if('serviceWorker' in navigator) {
