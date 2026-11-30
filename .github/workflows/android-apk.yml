@@ -38,6 +38,9 @@ jobs:
       - name: Build web app and sync into the Android project
         run: npm run android:sync
 
+      - name: Check the bundle has no unresolved imports
+        run: "! grep -lE 'from\"@capacitor' dist/*.js"
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
